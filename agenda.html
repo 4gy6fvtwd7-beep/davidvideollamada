@@ -317,6 +317,10 @@ a{color:var(--bosque)}
 .cuerpo h2{font-size:clamp(26px,5.6vw,35px); line-height:1.08;
   margin-bottom:12px; max-width:20ch; color:var(--hondo)}
 .cuerpo h2 em{font-style:normal; color:var(--bosque)}
+/* Paso 1: en vez de título + frase, una sola frase con la letra
+   de los títulos, algo más grande que una frase normal. */
+.cuerpo h2.frase-paso{font-size:clamp(22px,5.4vw,27px); line-height:1.2;
+  max-width:23ch; margin-bottom:16px}
 .sub{font-size:16px; color:var(--humo); line-height:1.6; margin-bottom:24px; max-width:46ch}
 .ojo{position:relative; font-size:16px; line-height:1.55; font-weight:500;
   color:var(--hondo); margin:0 0 24px; padding:16px 18px;
@@ -759,7 +763,7 @@ html.embebido .pantalla{min-height:100dvh; padding:12px}
      El texto va primero y la foto al final a propósito: así la
      pantalla se dibuja enseguida y la imagen entra después.
      ══════════════════════════════════════════════════════════ -->
-<section class="portada" id="portada">
+<section class="portada" id="portada" hidden="">
 
   <div class="portada__marca">
     <span class="avatar" id="pAvatar">
@@ -788,7 +792,7 @@ html.embebido .pantalla{min-height:100dvh; padding:12px}
 </section>
 
 <!-- ══════════ EL FORMULARIO ══════════ -->
-<div class="pantalla" id="pantalla" hidden="">
+<div class="pantalla" id="pantalla">
   <main class="caja">
     <div class="cab">
       <svg class="gota" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -962,8 +966,7 @@ html.embebido .pantalla{min-height:100dvh; padding:12px}
     "reservas": []
   },
   "textos": {
-    "p1t": "Agenda tu cita",
-    "p1s": "Solo dos cositas antes de que escojas el día de tu cita.",
+    "p1f": "Solo dos cositas antes de que escojas el día de tu videollamada.",
     "paisp": "¿En qué país vives?",
     "paiso": [
       "Estados Unidos",
@@ -1796,8 +1799,7 @@ const Form = (function () {
 
     if (paso === 0) {
       h += escenaFx("pais") +
-        '<h2>' + escapar(tx("p1t","Agenda tu cita")) + '</h2>' +
-        '<p class="sub">' + escapar(tx("p1s","Solo dos cositas antes de que escojas el día de tu cita.")) + '</p>' +
+        '<h2 class="frase-paso">' + escapar(tx("p1f","Solo dos cositas antes de que escojas el día de tu videollamada.")) + '</h2>' +
         '<p class="sub" style="color:var(--marfil);font-weight:600;margin-bottom:14px">' +
         escapar(tx("paisp","¿En qué país vives?")) + '</p>' +
         opciones(txl("paiso", ["Estados Unidos","Puerto Rico","República Dominicana","Otro país"]), "pais");
@@ -2136,8 +2138,7 @@ const Mando = (function () {
     ["portadas", "Frase debajo del titular"],
     ["portadab", "Texto del botón"],
     ["·", "Paso 1 · el país"],
-    ["p1t", "Título"],
-    ["p1s", "Frase debajo del título"],
+    ["p1f", "Frase de arriba (con letra de título)"],
     ["paisp", "La pregunta"],
     ["paiso.0", "Opción 1"], ["paiso.1", "Opción 2"], ["paiso.2", "Opción 3"], ["paiso.3", "Opción 4 (otro país)"],
     ["·", "Si vive en otro país"],
